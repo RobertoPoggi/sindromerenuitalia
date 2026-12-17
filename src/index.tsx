@@ -6838,23 +6838,23 @@ function projectsPage(t: Record<string, string>): string {
               <p class="text-xs font-bold uppercase tracking-widest mb-4" style="color:#7350a4">
                 <i class="fas fa-handshake mr-1"></i>${isIt?'Aderenti alla rete':'Network members'}
               </p>
-              <div class="flex flex-col sm:flex-row gap-5 items-center">
-                <div class="flex-shrink-0 w-full sm:w-64">
+              <div class="flex flex-col items-center gap-4">
+                <div class="w-full" style="max-width:420px">
                   <img src="/images/associazione-paolo-pini.jpg"
                        alt="Associazione Paolo Pini"
                        class="w-full h-auto block rounded-xl"
                        style="border:1px solid #e7e5f3"
                        loading="lazy" decoding="async" width="1600" height="745">
                 </div>
-                <div class="flex-1">
-                  <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-3" style="background:#ece4fa;color:#7350a4">
+                <p class="text-sm text-gray-700 leading-relaxed text-center" style="max-width:660px">
+                  ${isIt
+                    ? '💙 <strong>Rete del Tempo – ReNU</strong> dà il benvenuto all\'<strong>Associazione Paolo Pini</strong>, la <strong>prima</strong> ad aderire al progetto di Sindrome ReNU Italia APS. Grazie per aver scelto di camminare con noi e di dedicare tempo ai ragazzi e alle loro famiglie.'
+                    : '💙 <strong>Time Network – ReNU</strong> welcomes the <strong>Associazione Paolo Pini</strong>, the <strong>first</strong> to join the project of Sindrome ReNU Italia APS. Thank you for choosing to walk with us and to dedicate your time to the young people and their families.'}
+                </p>
+                <div class="text-center">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-2" style="background:#ece4fa;color:#7350a4">
                     <i class="fas fa-star text-xs"></i>${isIt?'Prima aderente':'First member'}
                   </span>
-                  <p class="text-sm text-gray-700 leading-relaxed mb-2">
-                    ${isIt
-                      ? '💙 ReNU dà il benvenuto all\'<strong>Associazione Paolo Pini</strong>, la <strong>prima</strong> ad aderire al progetto di Sindrome ReNU Italia APS. Grazie per aver scelto di camminare con noi e di dedicare tempo ai ragazzi e alle loro famiglie.'
-                      : '💙 ReNU welcomes the <strong>Associazione Paolo Pini</strong>, the <strong>first</strong> to join the project of Sindrome ReNU Italia APS. Thank you for choosing to walk with us and to dedicate your time to the young people and their families.'}
-                  </p>
                   <p class="text-xs text-gray-500 mb-3">
                     ${isIt?'Organizzazione di Volontariato per l\'assistenza domiciliare gratuita ai bambini malati cronici':'Volunteer organisation providing free home care for children with chronic illnesses'}
                   </p>
