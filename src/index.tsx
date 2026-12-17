@@ -8649,23 +8649,6 @@ function sciencePage(t: Record<string, string>): string {
 function testimonialsPage(t: Record<string, string>): string {
   const isIt = t.lang === 'it'
 
-  // Dati testimonianze: array espandibile nel tempo
-  const testimonials = [
-    {
-      id: 'maya-mamma-2024',
-      name:     isIt ? 'Mamma di Maya' : 'Maya\'s mother',
-      subtitle: isIt ? 'Testimonianza diretta — famiglia italiana' : 'Direct testimony — Italian family',
-      date:     isIt ? 'Ottobre 2024' : 'October 2024',
-      videoSrc: '/videos/testimonianza-mamma-maya.mp4',
-      poster:   '',
-      duration: '4 min',
-      tags:     isIt ? ['Famiglia','Diagnosi','Quotidianità'] : ['Family','Diagnosis','Daily life'],
-      intro:    isIt
-        ? 'Un racconto autentico e toccante: la mamma di Maya condivide il percorso diagnostico, le emozioni del primo annuncio e la forza che si trova nell\'essere insieme.'
-        : 'An authentic and touching account: Maya\'s mother shares the diagnostic journey, the emotions of the first announcement and the strength found in being together.',
-    },
-  ]
-
   return `
   <section class="py-16 px-4 section-light">
     <div class="max-w-4xl mx-auto">
@@ -8690,90 +8673,11 @@ function testimonialsPage(t: Record<string, string>): string {
         </p>
       </div>
 
-      <!-- Griglia testimonianze -->
-      <div class="space-y-10">
-        ${testimonials.map((item, idx) => `
-        <article class="rounded-3xl overflow-hidden shadow-lg" style="border: 2px solid #C8E8F8; background:#fff">
-
-          <!-- Header card -->
-          <div class="px-6 py-4 flex items-center gap-4" style="background:linear-gradient(135deg,#082050,#1078C0)">
-            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.15)">
-              <i class="fas fa-heart text-white text-xl"></i>
-            </div>
-            <div class="flex-1">
-              <h2 class="font-extrabold text-white text-lg leading-tight">${item.name}</h2>
-              <p class="text-sm" style="color:#BAE6FD">${item.subtitle}</p>
-            </div>
-            <div class="flex-shrink-0 text-right">
-              <span class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full"
-                    style="background:rgba(255,255,255,0.15); color:#fff">
-                <i class="fas fa-clock"></i> ${item.duration}
-              </span>
-              <div class="text-xs mt-1" style="color:#BAE6FD">${item.date}</div>
-            </div>
-          </div>
-
-          <!-- Body: layout verticale — video full-width sopra, testo sotto -->
-          <div class="p-5">
-
-            <!-- Zona video: thumbnail → player nello stesso contenitore -->
-            <div id="media-${item.id}" style="width:100%; margin-bottom:1.25rem; border-radius:0.75rem; overflow:hidden; background:#000; position:relative; cursor:pointer" onclick="playVideo('${item.id}')">
-
-              <!-- Thumbnail (visibile di default) -->
-              <div id="thumb-${item.id}" style="position:relative; width:100%">
-                <img src="/videos/testimonianza-mamma-maya-thumb.jpg"
-                     alt="${item.name}"
-                     style="width:100%; height:auto; display:block; max-height:420px; object-fit:cover">
-                <!-- Overlay play -->
-                <div id="overlay-${item.id}" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(8,32,80,0.35)">
-                  <div style="width:72px; height:72px; border-radius:50%; background:rgba(16,120,192,0.92); border:3px solid rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 24px rgba(0,0,0,0.4)">
-                    <i class="fas fa-play" style="color:#fff; font-size:1.6rem; margin-left:5px"></i>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Video (nascosto di default, rivelato al click) -->
-              <video
-                id="video-${item.id}"
-                controls
-                playsinline
-                preload="metadata"
-                poster="/videos/testimonianza-mamma-maya-thumb.jpg"
-                style="width:100%; height:auto; display:none; max-height:520px; background:#000"
-                aria-label="${item.name} – ${isIt ? 'testimonianza video' : 'video testimonial'}">
-                <source src="${item.videoSrc}" type="video/mp4">
-              </video>
-            </div>
-
-            <!-- Info durata + testo + tag -->
-            <div>
-              <p class="text-xs text-gray-400 mb-3">
-                <i class="fas fa-clock mr-1"></i>${item.duration} · ${item.date}
-              </p>
-              <p class="text-gray-700 leading-relaxed mb-4 text-sm">${item.intro}</p>
-              <div class="flex flex-wrap gap-2 mb-4">
-                ${item.tags.map(tag => `
-                <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full"
-                      style="background:#EEF6FB; color:#1078C0; border:1px solid #C8E8F8">
-                  <i class="fas fa-tag text-xs"></i>${tag}
-                </span>`).join('')}
-              </div>
-              <div class="p-3 rounded-xl" style="background:#F0FDF4; border:1px solid #BBF7D0">
-                <p class="text-xs font-semibold" style="color:#065F46">
-                  <i class="fas fa-hands-helping mr-1"></i>
-                  ${isIt
-                    ? 'Vuoi condividere anche tu la tua storia? Scrivici a <a href="mailto:info@sindromerenu.it" style="color:#059669; text-decoration:underline">info@sindromerenu.it</a>.'
-                    : 'Would you like to share your story too? Write to <a href="mailto:info@sindromerenu.it" style="color:#059669; text-decoration:underline">info@sindromerenu.it</a>.'}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tag numero -->
-          <div class="px-6 pb-4">
-            <span class="text-xs text-gray-400">#${String(idx+1).padStart(2,'0')}</span>
-          </div>
-        </article>`).join('')}
+      <!-- Griglia testimonianze: caricata dal database (tabella testimonianze, gestibile da /admin) -->
+      <div id="testimonianze-list" class="space-y-10">
+        <div class="text-center text-gray-400 py-10">
+          <i class="fas fa-spinner fa-spin mr-2"></i>${isIt ? 'Caricamento testimonianze...' : 'Loading testimonials...'}
+        </div>
       </div>
 
       <!-- CTA condividi la tua storia -->
@@ -8798,22 +8702,102 @@ function testimonialsPage(t: Record<string, string>): string {
     </div>
   </section>
   <script>
-  function playVideo(id) {
-    var thumb   = document.getElementById('thumb-'   + id);
-    var overlay = document.getElementById('overlay-' + id);
-    var media   = document.getElementById('media-'   + id);
-    var vid     = document.getElementById('video-'   + id);
-    if (!vid) return;
-    // Nascondi thumbnail e overlay, mostra video
-    if (thumb)   thumb.style.display   = 'none';
-    if (overlay) overlay.style.display = 'none';
-    vid.style.display = 'block';
-    // Rimuovi onclick dal contenitore per evitare doppio trigger
-    if (media) media.removeAttribute('onclick');
-    // Avvia riproduzione
-    var p = vid.play();
-    if (p && p.catch) p.catch(function(){});
-  }
+  (function(){
+    var lang = '${t.lang}';
+    var isIt = lang === 'it';
+    function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function ytId(url){
+      if(!url) return '';
+      var s = String(url);
+      var m = s.match(/youtu[.]be\\/([A-Za-z0-9_-]{11})/) || s.match(/[?&]v=([A-Za-z0-9_-]{11})/) || s.match(/\\/embed\\/([A-Za-z0-9_-]{11})/) || s.match(/\\/shorts\\/([A-Za-z0-9_-]{11})/) || s.match(/\\/live\\/([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+    function mediaHtml(item){
+      var yid = ytId(item.video_url);
+      if(yid){
+        var poster = item.thumb_url || ('https://img.youtube.com/vi/' + yid + '/hqdefault.jpg');
+        return '<div class="tst-media" data-yt="' + yid + '" role="button" tabindex="0" aria-label="' + esc(isIt ? 'Riproduci video' : 'Play video') + '" style="width:100%; margin-bottom:1.25rem; border-radius:0.75rem; overflow:hidden; background:#000; position:relative; cursor:pointer">' +
+            '<img src="' + esc(poster) + '" alt="' + esc(item.nome) + '" style="width:100%; height:auto; display:block; max-height:420px; object-fit:cover">' +
+            '<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(8,32,80,0.35)">' +
+              '<div style="width:72px; height:72px; border-radius:50%; background:rgba(16,120,192,0.92); border:3px solid rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 24px rgba(0,0,0,0.4)">' +
+                '<i class="fas fa-play" style="color:#fff; font-size:1.6rem; margin-left:5px"></i>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+      var vposter = item.thumb_url ? ' poster="' + esc(item.thumb_url) + '"' : '';
+      return '<div style="width:100%; margin-bottom:1.25rem; border-radius:0.75rem; overflow:hidden; background:#000">' +
+          '<video controls playsinline preload="metadata"' + vposter + ' style="width:100%; height:auto; display:block; max-height:520px; background:#000" aria-label="' + esc(item.nome) + '">' +
+            '<source src="' + esc(item.video_url) + '" type="video/mp4">' +
+          '</video>' +
+        '</div>';
+    }
+    function card(item, idx){
+      var tags = String(item.tags || '').split(',').map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 0; });
+      var tagsHtml = tags.map(function(tag){
+        return '<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full" style="background:#EEF6FB; color:#1078C0; border:1px solid #C8E8F8"><i class="fas fa-tag text-xs"></i>' + esc(tag) + '</span>';
+      }).join('');
+      return '<article class="rounded-3xl overflow-hidden shadow-lg" style="border: 2px solid #C8E8F8; background:#fff">' +
+        '<div class="px-6 py-4 flex items-center gap-4" style="background:linear-gradient(135deg,#082050,#1078C0)">' +
+          '<div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.15)"><i class="fas fa-heart text-white text-xl"></i></div>' +
+          '<div class="flex-1">' +
+            '<h2 class="font-extrabold text-white text-lg leading-tight">' + esc(item.nome) + '</h2>' +
+            (item.sottotitolo ? '<p class="text-sm" style="color:#BAE6FD">' + esc(item.sottotitolo) + '</p>' : '') +
+          '</div>' +
+          '<div class="flex-shrink-0 text-right">' +
+            (item.durata ? '<span class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.15); color:#fff"><i class="fas fa-clock"></i> ' + esc(item.durata) + '</span>' : '') +
+            (item.data ? '<div class="text-xs mt-1" style="color:#BAE6FD">' + esc(item.data) + '</div>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="p-5">' +
+          mediaHtml(item) +
+          '<div>' +
+            (item.durata || item.data ? '<p class="text-xs text-gray-400 mb-3"><i class="fas fa-clock mr-1"></i>' + esc(item.durata || '') + (item.durata && item.data ? ' · ' : '') + esc(item.data || '') + '</p>' : '') +
+            (item.intro ? '<p class="text-gray-700 leading-relaxed mb-4 text-sm">' + esc(item.intro) + '</p>' : '') +
+            (tagsHtml ? '<div class="flex flex-wrap gap-2 mb-4">' + tagsHtml + '</div>' : '') +
+            '<div class="p-3 rounded-xl" style="background:#F0FDF4; border:1px solid #BBF7D0">' +
+              '<p class="text-xs font-semibold" style="color:#065F46">' +
+                '<i class="fas fa-hands-helping mr-1"></i>' +
+                (isIt
+                  ? 'Vuoi condividere anche tu la tua storia? Scrivici a <a href="mailto:info@sindromerenu.it" style="color:#059669; text-decoration:underline">info@sindromerenu.it</a>.'
+                  : 'Would you like to share your story too? Write to <a href="mailto:info@sindromerenu.it" style="color:#059669; text-decoration:underline">info@sindromerenu.it</a>.') +
+              '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="px-6 pb-4"><span class="text-xs text-gray-400">#' + String(idx + 1).padStart(2, '0') + '</span></div>' +
+      '</article>';
+    }
+    function attachPlayers(){
+      document.querySelectorAll('.tst-media[data-yt]').forEach(function(el){
+        function open(){
+          var yid = el.getAttribute('data-yt');
+          el.innerHTML = '<iframe style="width:100%; aspect-ratio:16/9; display:block; border:0" src="https://www.youtube.com/embed/' + yid + '?autoplay=1&rel=0" title="Video testimonianza Sindrome ReNU" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+          el.style.cursor = 'default';
+          el.removeAttribute('role');
+          el.removeAttribute('tabindex');
+        }
+        el.addEventListener('click', open, {once:true});
+        el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } }, {once:true});
+      });
+    }
+    fetch('/api/testimonianze?lang=' + lang)
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var box = document.getElementById('testimonianze-list');
+        if(!box) return;
+        if(!data || !data.length){
+          box.innerHTML = '<div class="text-center text-gray-400 py-10">' + (isIt ? 'Nessuna testimonianza disponibile al momento.' : 'No testimonials available at the moment.') + '</div>';
+          return;
+        }
+        box.innerHTML = data.map(function(item, idx){ return card(item, idx); }).join('');
+        attachPlayers();
+      })
+      .catch(function(){
+        var box = document.getElementById('testimonianze-list');
+        if(box) box.innerHTML = '';
+      });
+  })();
   </script>`
 }
 
@@ -9798,6 +9782,7 @@ textarea{min-height:80px}
     <button data-t="brochure"     onclick="showCrudTab('brochure')"     class="tab-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold"><i class="fas fa-file-pdf mr-1"></i>Brochure</button>
     <button data-t="gallery"      onclick="showCrudTab('gallery')"      class="tab-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold"><i class="fas fa-images mr-1"></i>Gallery</button>
     <button data-t="eventi"       onclick="showCrudTab('eventi')"       class="tab-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold"><i class="fas fa-calendar-alt mr-1"></i>Eventi</button>
+    <button data-t="testimonianze" onclick="showCrudTab('testimonianze')" class="tab-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold"><i class="fas fa-video mr-1"></i>Testimonianze</button>
     <button data-t="testi_ui"     onclick="showTestiUI()"               class="tab-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold"><i class="fas fa-language mr-1"></i>Testi Pagine</button>
     <button data-t="config"       onclick="showConfig()"                class="tab-btn bg-amber-100 text-amber-800 px-4 py-2 rounded-lg text-sm font-semibold"><i class="fas fa-cog mr-1"></i>Impostazioni</button>
   </div>
@@ -10056,6 +10041,29 @@ const CRUD_CONFIG = {
       {name:'stato',     label:'Stato', type:'select', opts:['in_definizione','confermato','passato','annullato']},
       {name:'ordine',    label:'Ordine', type:'number', def:0},
       {name:'attivo',    label:'Attivo', type:'select', opts:['1','0']},
+    ]
+  },
+  testimonianze: {
+    label: 'Testimonianze',
+    icon: 'fa-video',
+    color: 'rose',
+    cols: ['id','nome_it','video_url','data_it','ordine','attiva'],
+    fields: [
+      {name:'nome_it',       label:'Nome IT',       type:'text', req:true},
+      {name:'nome_en',       label:'Nome EN',       type:'text'},
+      {name:'sottotitolo_it', label:'Sottotitolo IT', type:'text'},
+      {name:'sottotitolo_en', label:'Sottotitolo EN', type:'text'},
+      {name:'data_it',       label:'Data IT (es. 13 Ottobre 2026)', type:'text'},
+      {name:'data_en',       label:'Data EN (es. 13 October 2026)', type:'text'},
+      {name:'video_url',     label:'URL video (YouTube o file .mp4)', type:'text', req:true},
+      {name:'thumb_url',     label:'URL immagine anteprima (opzionale)', type:'text'},
+      {name:'durata',        label:'Durata (es. 4 min)', type:'text'},
+      {name:'intro_it',      label:'Introduzione IT', type:'textarea'},
+      {name:'intro_en',      label:'Introduzione EN', type:'textarea'},
+      {name:'tags_it',       label:'Tag IT (separati da virgola)', type:'text'},
+      {name:'tags_en',       label:'Tag EN (separati da virgola)', type:'text'},
+      {name:'ordine',        label:'Ordine',        type:'number', def:0},
+      {name:'attiva',        label:'Attiva',        type:'select', opts:['1','0']},
     ]
   }
 };
@@ -10829,6 +10837,27 @@ app.get('/api/storie', async (c) => {
   } catch(e: any) { return c.json([]) }
 })
 
+// GET /api/testimonianze?lang=it — sezione «Dare voce a ReNU» (video YouTube o mp4)
+app.get('/api/testimonianze', async (c) => {
+  const lang = (c.req.query('lang') || 'it').toLowerCase()
+  const db = c.env?.DB
+  if (!db) return c.json([])
+  try {
+    const l = lang === 'en' ? 'en' : 'it'
+    const r = await db.prepare(
+      `SELECT id, ordine,
+              COALESCE(NULLIF(nome_${l},''), NULLIF(nome_it,'')) as nome,
+              COALESCE(NULLIF(sottotitolo_${l},''), NULLIF(sottotitolo_it,'')) as sottotitolo,
+              COALESCE(NULLIF(data_${l},''), NULLIF(data_it,'')) as data,
+              COALESCE(NULLIF(intro_${l},''), NULLIF(intro_it,'')) as intro,
+              COALESCE(NULLIF(tags_${l},''), NULLIF(tags_it,'')) as tags,
+              video_url, thumb_url, durata
+       FROM testimonianze WHERE attiva=1 ORDER BY ordine ASC, id ASC`
+    ).all()
+    return c.json(r.results)
+  } catch(e: any) { return c.json([]) }
+})
+
 // GET /api/brochure?lang=it
 app.get('/api/brochure', async (c) => {
   const lang = (c.req.query('lang') || 'it').toLowerCase()
@@ -11078,6 +11107,52 @@ app.delete('/api/admin/storie/:id', async (c) => {
   if (!db) return c.json({ error: 'DB non disponibile' }, 500)
   try {
     await db.prepare('DELETE FROM storie WHERE id=?').bind(parseInt(c.req.param('id'))).run()
+    return c.json({ success: true })
+  } catch(e: any) { return c.json({ error: e.message }, 500) }
+})
+
+// ── TESTIMONIANZE ADMIN ───────────────────────────────────────────────────────
+app.get('/api/admin/testimonianze', async (c) => {
+  if (!requireAdmin(c)) return c.json({ error: 'Non autorizzato' }, 401)
+  const db = c.env?.DB
+  if (!db) return c.json([])
+  try {
+    const r = await db.prepare('SELECT * FROM testimonianze ORDER BY ordine ASC, id ASC').all()
+    return c.json(r.results)
+  } catch(e: any) { return c.json([]) }
+})
+app.post('/api/admin/testimonianze', async (c) => {
+  if (!requireAdmin(c)) return c.json({ error: 'Non autorizzato' }, 401)
+  const db = c.env?.DB
+  if (!db) return c.json({ error: 'DB non disponibile' }, 500)
+  try {
+    const b = await c.req.json() as any
+    const r = await db.prepare(
+      `INSERT INTO testimonianze (nome_it,nome_en,sottotitolo_it,sottotitolo_en,data_it,data_en,video_url,thumb_url,durata,intro_it,intro_en,tags_it,tags_en,ordine,attiva)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
+    ).bind(b.nome_it||'',b.nome_en||'',b.sottotitolo_it||'',b.sottotitolo_en||'',b.data_it||'',b.data_en||'',b.video_url||'',b.thumb_url||'',b.durata||'',b.intro_it||'',b.intro_en||'',b.tags_it||'',b.tags_en||'',b.ordine||0,b.attiva??1).run()
+    return c.json({ success: true, id: r.meta.last_row_id })
+  } catch(e: any) { return c.json({ error: e.message }, 500) }
+})
+app.put('/api/admin/testimonianze/:id', async (c) => {
+  if (!requireAdmin(c)) return c.json({ error: 'Non autorizzato' }, 401)
+  const db = c.env?.DB
+  if (!db) return c.json({ error: 'DB non disponibile' }, 500)
+  try {
+    const id = parseInt(c.req.param('id'))
+    const b = await c.req.json() as any
+    await db.prepare(
+      `UPDATE testimonianze SET nome_it=?,nome_en=?,sottotitolo_it=?,sottotitolo_en=?,data_it=?,data_en=?,video_url=?,thumb_url=?,durata=?,intro_it=?,intro_en=?,tags_it=?,tags_en=?,ordine=?,attiva=? WHERE id=?`
+    ).bind(b.nome_it||'',b.nome_en||'',b.sottotitolo_it||'',b.sottotitolo_en||'',b.data_it||'',b.data_en||'',b.video_url||'',b.thumb_url||'',b.durata||'',b.intro_it||'',b.intro_en||'',b.tags_it||'',b.tags_en||'',b.ordine||0,b.attiva??1,id).run()
+    return c.json({ success: true })
+  } catch(e: any) { return c.json({ error: e.message }, 500) }
+})
+app.delete('/api/admin/testimonianze/:id', async (c) => {
+  if (!requireAdmin(c)) return c.json({ error: 'Non autorizzato' }, 401)
+  const db = c.env?.DB
+  if (!db) return c.json({ error: 'DB non disponibile' }, 500)
+  try {
+    await db.prepare('DELETE FROM testimonianze WHERE id=?').bind(parseInt(c.req.param('id'))).run()
     return c.json({ success: true })
   } catch(e: any) { return c.json({ error: e.message }, 500) }
 })
