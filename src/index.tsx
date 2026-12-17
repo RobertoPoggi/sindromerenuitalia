@@ -4111,6 +4111,7 @@ function therapiesPage(t: Record<string, string>): string {
 // ─── DIAGNOSIS PAGE ───────────────────────────────────────────────────────────
 function diagnosisPage(t: Record<string, string>): string {
   const isIt = t.lang === 'it'
+  const isEn = t.lang === 'en'
   return `
   <section class="hero-gradient text-white py-16 px-4">
     <div class="max-w-5xl mx-auto">
