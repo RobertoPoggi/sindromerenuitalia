@@ -4196,8 +4196,8 @@ function diagnosisPage(t: Record<string, string>): string {
           <div class="text-center text-white flex-shrink-0">
             <!-- 19 famiglie in totale: 17 casi in Italia + 2 ragazzi italiani all'estero (mappa 16-12-2026) -->
             <div class="text-5xl font-extrabold">19</div>
-            <div class="text-sm mt-1 opacity-80">${isIt ? 'famiglie in Italia e all\'estero' : 'families in Italy and abroad'}</div>
-            <div class="text-xs mt-1 opacity-60">${isIt ? '17 casi in Italia + 2 ragazzi all\'estero · molti ancora senza diagnosi' : '17 cases in Italy + 2 young people abroad · many still undiagnosed'}</div>
+            <div class="text-sm mt-1 opacity-80">${isIt ? 'famiglie in Italia e all\'estero' : isEn ? 'families in Italy and abroad' : t.lang==='fr' ? 'familles en Italie et à l\'étranger' : t.lang==='es' ? 'familias en Italia y en el extranjero' : 'Familien in Italien und im Ausland'}</div>
+            <div class="text-xs mt-1 opacity-60">${isIt ? '17 casi in Italia + 2 ragazzi all\'estero · molti ancora senza diagnosi' : isEn ? '17 cases in Italy + 2 young people abroad · many still undiagnosed' : t.lang==='fr' ? '17 cas en Italie + 2 jeunes à l\'étranger · beaucoup encore sans diagnostic' : t.lang==='es' ? '17 casos en Italia + 2 jóvenes en el extranjero · muchos aún sin diagnóstico' : '17 Fälle in Italien + 2 Jugendliche im Ausland · viele noch ohne Diagnose'}</div>
           </div>
           <div class="text-white text-sm leading-relaxed border-l border-white border-opacity-30 pl-6">
             <p class="mb-2">${isIt ? 'Se hai difficoltà, scrivici a:' : 'If you need help, write to us at:'} <a href="mailto:info@sindromerenu.it" class="font-bold underline hover:opacity-80">info@sindromerenu.it</a></p>
