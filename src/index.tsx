@@ -2937,7 +2937,7 @@ function homePage(t: Record<string, string>): string {
   <section class="stat-bar text-white py-6 px-4">
     <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
       <div><div class="text-3xl font-extrabold text-sky-300">~470</div><div class="text-sky-200 text-sm mt-1">${t.stat_cases_world}</div></div>
-      <div><div class="text-3xl font-extrabold text-sky-300" id="stat-cases-italy">${t.casi_italia||'18'}</div><div class="text-sky-200 text-sm mt-1">${t.stat_cases_italy}</div></div>
+      <div><div class="text-3xl font-extrabold text-sky-300" id="stat-cases-italy">${t.casi_italia||'17'}</div><div class="text-sky-200 text-sm mt-1">${t.stat_cases_italy}</div></div>
       <div><div class="text-3xl font-extrabold text-sky-300">13</div><div class="text-sky-200 text-sm mt-1">${t.stat_dna}</div></div>
       <div><div class="text-3xl font-extrabold text-sky-300">38+</div><div class="text-sky-200 text-sm mt-1">${t.stat_countries}</div></div>
       <div><div class="text-3xl font-extrabold text-sky-300">2024</div><div class="text-sky-200 text-sm mt-1">${t.stat_year}</div></div>
@@ -3079,8 +3079,8 @@ function homePage(t: Record<string, string>): string {
         <div class="card card-navy overflow-hidden">
           <div class="overflow-hidden">
             <picture>
-              <source srcset="/images/renu_mappa_aggiornata.webp" type="image/webp">
-              <img src="/images/renu_mappa_aggiornata.jpeg" alt="Mappa Italia e Mondiale Sindrome ReNU" class="w-full h-auto block" loading="lazy" decoding="async" width="1200" height="900">
+              <source srcset="/images/renu_mappa_dicembre_2026.webp" type="image/webp">
+              <img src="/images/renu_mappa_dicembre_2026.png" alt="${t.lang==='it'?'Mappa Italia: 17 casi in Italia, 2 ragazzi italiani all\'estero — dicembre 2026':'Map of Italy: 17 cases in Italy, 2 Italian young people abroad — December 2026'}" class="w-full h-auto block mx-auto" style="max-width:520px" loading="lazy" decoding="async" width="1024" height="1536">
             </picture>
           </div>
           <div class="p-5">
@@ -4193,7 +4193,7 @@ function diagnosisPage(t: Record<string, string>): string {
         <!-- Box statistico + contatto -->
         <div class="mt-6 rounded-2xl p-5 flex flex-col sm:flex-row gap-6 items-center" style="background:linear-gradient(135deg,#082050,#1078C0)">
           <div class="text-center text-white flex-shrink-0">
-            <div class="text-5xl font-extrabold">~${t.casi_italia||'18'}</div>
+            <div class="text-5xl font-extrabold">~${t.casi_italia||'17'}</div>
             <div class="text-sm mt-1 opacity-80">${isIt ? 'casi identificati in Italia' : 'identified cases in Italy'}</div>
             <div class="text-xs mt-1 opacity-60">${isIt ? 'quasi tutti nel Nord Italia · molti ancora senza diagnosi' : 'mostly in Northern Italy · many still undiagnosed'}</div>
           </div>
@@ -4371,8 +4371,8 @@ function communityPage(t: Record<string, string>): string {
         <div class="card card-blue overflow-hidden">
           <div class="flex items-center justify-center p-3" style="background:#EEF6FB">
             <picture>
-              <source srcset="/images/renu_mappa_aggiornata.webp" type="image/webp">
-              <img src="/images/renu_mappa_aggiornata.jpeg" alt="Mappa Italia e Mondiale Sindrome ReNU" class="w-full h-auto" style="display:block;border-radius:0.5rem" loading="lazy" decoding="async" width="1200" height="900">
+              <source srcset="/images/renu_mappa_dicembre_2026.webp" type="image/webp">
+              <img src="/images/renu_mappa_dicembre_2026.png" alt="${t.lang==='it'?'Mappa Italia: 17 casi in Italia, 2 ragazzi italiani all\'estero — dicembre 2026':'Map of Italy: 17 cases in Italy, 2 Italian young people abroad — December 2026'}" class="w-full h-auto" style="display:block;border-radius:0.5rem;max-width:520px;margin:0 auto" loading="lazy" decoding="async" width="1024" height="1536">
             </picture>
           </div>
           <div class="p-6 text-center">
@@ -4381,7 +4381,7 @@ function communityPage(t: Record<string, string>): string {
               ${t.lang==='it'?'Mappa Italia e Mondiale RNU4-2':'Italy &amp; World Map RNU4-2'}
             </h3>
             <p class="text-gray-600 mb-4 text-sm">
-              ${t.lang==='it'?'Aggiungi il tuo familiare alla mappa Italia e mondiale di RNU4-2. Ultimo aggiornamento: ottobre 2026.':'Add your family member to the Italy and worldwide RNU4-2 map. Last updated: October 2026.'}
+              ${t.lang==='it'?'Aggiungi il tuo familiare alla mappa Italia e mondiale di RNU4-2. Ultimo aggiornamento: dicembre 2026.':'Add your family member to the Italy and worldwide RNU4-2 map. Last updated: December 2026.'}
             </p>
             <a href="https://form.jotform.com/250154538972159" target="_blank"
                class="inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-full font-semibold transition-colors" style="background:#1078C0">
@@ -4442,15 +4442,15 @@ function communityPage(t: Record<string, string>): string {
             <!-- Mappa Italia reale con badge famiglie -->
             <div style="position:relative;width:240px;display:flex;align-items:center;justify-content:center">
               <picture>
-                <source srcset="/images/renu_mappa_aggiornata.webp" type="image/webp">
-                <img src="/images/renu_mappa_aggiornata.jpeg"
-                     alt="Mappa Italia Famiglie ReNU"
-                     style="width:240px;height:auto;display:block;border-radius:16px;filter:drop-shadow(0 4px 16px rgba(8,32,80,0.22));object-fit:contain"
-                     loading="lazy" decoding="async" width="240" height="180">
+                <source srcset="/images/renu_mappa_dicembre_2026.webp" type="image/webp">
+                <img src="/images/renu_mappa_dicembre_2026.png"
+                     alt="${t.lang==='it'?'Mappa Italia: 17 casi in Italia, 2 ragazzi italiani all\'estero — dicembre 2026':'Map of Italy: 17 cases in Italy, 2 Italian young people abroad — December 2026'}"
+                     style="width:240px;height:auto;display:block;border-radius:16px;filter:drop-shadow(0 4px 16px rgba(8,32,80,0.22))"
+                     loading="lazy" decoding="async" width="1024" height="1536">
               </picture>
               <!-- Badge contatore sovrapposto -->
               <div style="position:absolute;top:10px;right:-14px;background:#F59E0B;color:white;border-radius:50%;width:66px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Inter,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,0.2)">
-                <span style="font-size:14px;font-weight:800;line-height:1.1">16</span>
+                <span style="font-size:14px;font-weight:800;line-height:1.1">17</span>
                 <span style="font-size:8px;line-height:1.2">casi</span>
                 <span style="font-size:8px;line-height:1.2">in Italia</span>
               </div>
@@ -4458,7 +4458,7 @@ function communityPage(t: Record<string, string>): string {
           </div>
           <div class="flex-1">
             <p class="text-gray-600 text-sm leading-relaxed mb-4">
-              ${t.lang==='it'?`In Italia sono stati accertati <strong>${t.casi_italia||'18'} casi</strong> di Sindrome ReNU (RNU4-2). Le famiglie sono distribuite in diverse regioni italiane. La mappa è in continuo aggiornamento grazie al lavoro di rete dell'Associazione.`:`In Italy, <strong>${t.casi_italia||'18'} cases</strong> of ReNU Syndrome (RNU4-2) have been confirmed. Families are distributed across several Italian regions.`}
+              ${t.lang==='it'?`In Italia sono stati accertati <strong>${t.casi_italia||'17'} casi</strong> di Sindrome ReNU (RNU4-2), a cui si aggiungono 2 ragazzi italiani all'estero (19 in totale). Le famiglie sono distribuite in diverse regioni italiane: Lombardia 8, Piemonte 3, Lazio 2, Veneto 1, Liguria 1, Emilia-Romagna 1, Sicilia 1. La mappa è in continuo aggiornamento grazie al lavoro di rete dell'Associazione.`:`In Italy, <strong>${t.casi_italia||'17'} cases</strong> of ReNU Syndrome (RNU4-2) have been confirmed, plus 2 Italian young people living abroad (19 in total). Families are distributed across several Italian regions: Lombardy 8, Piedmont 3, Lazio 2, Veneto 1, Liguria 1, Emilia-Romagna 1, Sicily 1.`}
             </p>
             <p class="text-gray-600 text-sm leading-relaxed mb-4">
               ${t.lang==='it'?'Se hai un familiare con Sindrome ReNU e non sei ancora in contatto con la nostra rete, <strong>scrivici</strong>: ti aiutiamo a entrare nella comunità italiana e a conoscere le famiglie vicino a te.':'If you have a family member with ReNU Syndrome and are not yet in contact with our network, <strong>write to us</strong>: we will help you join the Italian community.'}
@@ -6831,6 +6831,44 @@ function projectsPage(t: Record<string, string>): string {
               </p>
             </div>
 
+            <!-- Aderenti alla rete: Associazione Paolo Pini -->
+            <div class="rounded-2xl p-5 mb-6" style="background:#fff;border:1px solid #dcd5ee;box-shadow:0 4px 16px rgba(30,48,100,.06)" id="rete-aderenti">
+              <p class="text-xs font-bold uppercase tracking-widest mb-4" style="color:#7350a4">
+                <i class="fas fa-handshake mr-1"></i>${isIt?'Aderenti alla rete':'Network members'}
+              </p>
+              <div class="flex flex-col sm:flex-row gap-5 items-center">
+                <div class="flex-shrink-0 w-full sm:w-64">
+                  <img src="/images/associazione-paolo-pini.jpg"
+                       alt="Associazione Paolo Pini"
+                       class="w-full h-auto block rounded-xl"
+                       style="border:1px solid #e7e5f3"
+                       loading="lazy" decoding="async" width="1600" height="745">
+                </div>
+                <div class="flex-1">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mb-3" style="background:#ece4fa;color:#7350a4">
+                    <i class="fas fa-star text-xs"></i>${isIt?'Prima aderente':'First member'}
+                  </span>
+                  <p class="text-sm text-gray-700 leading-relaxed mb-2">
+                    ${isIt
+                      ? '💙 ReNU dà il benvenuto all\'<strong>Associazione Paolo Pini</strong>, la <strong>prima</strong> ad aderire al progetto di Sindrome ReNU Italia APS. Grazie per aver scelto di camminare con noi e di dedicare tempo ai ragazzi e alle loro famiglie.'
+                      : '💙 ReNU welcomes the <strong>Associazione Paolo Pini</strong>, the <strong>first</strong> to join the project of Sindrome ReNU Italia APS. Thank you for choosing to walk with us and to dedicate your time to the young people and their families.'}
+                  </p>
+                  <p class="text-xs text-gray-500 mb-3">
+                    ${isIt?'Organizzazione di Volontariato per l\'assistenza domiciliare gratuita ai bambini malati cronici':'Volunteer organisation providing free home care for children with chronic illnesses'}
+                  </p>
+                  <a href="https://associazionepini.it/" target="_blank" rel="noopener"
+                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold" style="background:#EEF6FB;color:#082050;border:1px solid #45B8EC">
+                    <i class="fas fa-external-link-alt"></i>${isIt?'Scopri l\'Associazione Paolo Pini':'Discover the Associazione Paolo Pini'}
+                  </a>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 leading-relaxed mt-4 pt-4" style="border-top:1px solid #efeaf8">
+                ${isIt
+                  ? 'Se fai parte di un\'associazione o di una cooperativa in un\'altra città italiana e vuoi partecipare, scrivici a <a href="mailto:info@sindromerenu.it" class="underline font-semibold" style="color:#6C3FC5">info@sindromerenu.it</a>. Ci farà piacere conoscerti!'
+                  : 'If you are part of an association or a cooperative in another Italian city and would like to take part, write to us at <a href="mailto:info@sindromerenu.it" class="underline font-semibold" style="color:#6C3FC5">info@sindromerenu.it</a>. We would be glad to meet you!'}
+              </p>
+            </div>
+
             <!-- Sezione finale: rete in crescita + invito -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <div>
@@ -7242,19 +7280,21 @@ function faqPage(t: Record<string, string>): string {
       icon: 'fa-car', ic: 'ic-purple', id: 'passauto',
       title: t.lang==='it'?'Come richiedere il Pass Auto (Contrassegno Disabile)':'How to get the Disabled Car Badge',
       steps: t.lang==='it' ? [
-        'Il bambino con Sindrome ReNU può avere diritto al contrassegno se ha difficoltà deambulatorie.',
-        'Rivolgersi al proprio medico di base per ottenere una certificazione medica specifica.',
-        'Presentare la domanda all\'Ufficio Anagrafe del Comune di residenza.',
-        'Il Comune rilascia il contrassegno dopo visita della commissione medica locale.',
-        'Il contrassegno ha validità 5 anni (o permanente) e si rinnova con nuova certificazione.',
+        'Il pass auto disabili è il <strong>CUDE (Contrassegno Unico Disabili Europeo)</strong>: il contrassegno azzurro da esporre sul parabrezza per utilizzare i posti auto riservati alle persone con disabilità. È intestato alla persona che ne ha diritto e si può usare anche quando viaggia come passeggera. <a href="https://www.comune.milano.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">www.comune.milano.it</a>',
+        '<strong>Dove fare domanda.</strong> Rivolgetevi all\'ufficio che si occupa dei permessi per la mobilità del Comune di residenza. Sul sito del Comune, cercate «Pass disabili» o «Contrassegno disabili». Per un figlio minorenne, la richiesta può essere presentata da un genitore. <a href="https://aci.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">aci.it</a>',
+        '<strong>Cosa preparare per il primo rilascio</strong> – documento d\'identità e fototessera recente a colori della persona a cui sarà intestato il pass.',
+        '<strong>Cosa preparare per il primo rilascio</strong> – verbale di invalidità civile o Legge 104 che attesti il requisito per il contrassegno (art. 381 del D.P.R. 495/1992), oppure la certificazione specifica della Medicina legale. Se avete già un verbale, verificate che riporti il requisito per il pass.',
+        '<strong>Cosa preparare per il primo rilascio</strong> – documento d\'identità del genitore o di chi presenta la domanda per un\'altra persona. Se applicabile, allegate la delega o l\'atto di nomina del rappresentante legale. <a href="https://servizicrm.comune.milano.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">servizicrm.comune.milano.it</a>',
+        '<strong>A Milano</strong> la domanda si presenta online con SPID o CIE. Se allegate il verbale, caricate tutte le pagine della versione omissis in un unico PDF. Per registrare la targa dell\'auto usata abitualmente per il trasporto, tenete a disposizione il libretto di circolazione.',
       ] : [
-        'A ReNU child may qualify for the badge if they have walking difficulties.',
-        'Ask your family doctor for a specific medical certificate.',
-        'Submit the application to the Registry Office of your municipality.',
-        'The municipality issues the badge after a local medical commission visit.',
-        'The badge is valid for 5 years (or permanently) and renewed with new certification.',
+        'The disabled car pass is the <strong>CUDE (Contrassegno Unico Disabili Europeo – European Unified Disability Badge)</strong>: the light-blue badge displayed on the windscreen to use parking spaces reserved for people with disabilities. It is issued to the person entitled to it and can also be used when they travel as a passenger. <a href="https://www.comune.milano.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">www.comune.milano.it</a>',
+        '<strong>Where to apply.</strong> Contact the office that handles mobility permits in your municipality of residence. On the municipality\'s website, search for "Pass disabili" or "Contrassegno disabili". For a minor child, the application can be submitted by a parent. <a href="https://aci.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">aci.it</a>',
+        '<strong>What to prepare for the first issue</strong> – identity document and a recent colour passport photo of the person the pass will be issued to.',
+        '<strong>What to prepare for the first issue</strong> – civil disability certificate or Law 104 certificate stating the requirement for the badge (art. 381 of D.P.R. 495/1992), or the specific certification from the Medico-Legal service. If you already have a certificate, check that it states the requirement for the pass.',
+        '<strong>What to prepare for the first issue</strong> – identity document of the parent or of the person applying on behalf of someone else. If applicable, attach the proxy or the appointment deed of the legal representative. <a href="https://servizicrm.comune.milano.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">servizicrm.comune.milano.it</a>',
+        '<strong>In Milan</strong> the application is submitted online with SPID or CIE. If you attach the certificate, upload all pages of the "omissis" version in a single PDF. To register the licence plate of the car usually used for transport, keep the vehicle registration document at hand.',
       ],
-      note: t.lang==='it'?'💡 Il contrassegno permette la sosta in zone riservate, nelle ZTL e agevolazioni sui parcheggi.':'💡 The badge allows parking in reserved areas, ZTL zones and parking discounts.',
+      note: t.lang==='it'?'💡 Per supporto nella pratica scrivi a info@sindromerenu.it.':'💡 For support with the procedure write to info@sindromerenu.it.',
     },
     {
       icon: 'fa-id-badge', ic: 'ic-sky', id: 'disabilitycard',
@@ -7273,6 +7313,42 @@ function faqPage(t: Record<string, string>): string {
         'Provides benefits at museums, transport, public and private facilities.',
       ],
       note: t.lang==='it'?'💡 La Disability Card è valida in tutta Europa ed è diversa dal contrassegno auto.':'💡 The Disability Card is valid throughout Europe and is different from the car badge.',
+    },
+    {
+      icon: 'fa-bus', ic: 'ic-blue', id: 'trasporti',
+      title: t.lang==='it'?'Trasporto pubblico agevolato a Milano e in Lombardia':'Reduced-fare public transport in Milan and Lombardy',
+      steps: t.lang==='it' ? [
+        '<strong>Io viaggio ovunque in Lombardia Agevolata (IVOLA)</strong> è l\'abbonamento annuale regionale che ha sostituito la Carta Regionale dei Trasporti. È valido su autobus, tram e metropolitana a Milano e sui mezzi pubblici della Lombardia, compresi i treni regionali e suburbani in seconda classe. <a href="https://www.regione.lombardia.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">Bandi e Servizi</a>',
+        'Per i <strong>minori con invalidità riconosciuta, residenti in Lombardia</strong>, l\'abbonamento costa <strong>10 € all\'anno</strong>. Quando viaggiano con la tessera, un accompagnatore viaggia gratuitamente. <a href="https://www.regione.lombardia.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">Regione Lombardia</a>',
+        '<strong>Come fare domanda.</strong> Un genitore può presentare la prima richiesta sul portale di Regione Lombardia. Tenete a portata di mano il verbale di invalidità e i documenti d\'identità del minore e del genitore che presenta la domanda. <a href="https://www.regione.lombardia.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">regione.lombardia.it</a>',
+        '<strong>In altre regioni – come informarsi.</strong> Cercate «agevolazioni trasporto pubblico disabilità» sul sito della vostra Regione di residenza o dell\'azienda di trasporto locale. Prima di fare domanda, verificate quale verbale serve, se è richiesto l\'ISEE, dove presentare la richiesta e su quali mezzi vale l\'agevolazione. Per i minori, controllate anche se chi li accompagna può viaggiare gratuitamente.',
+        '<strong>Piemonte</strong> – La tessera BIP di libera circolazione prevede il viaggio gratuito anche per chi accompagna un minore con invalidità riconosciuta. <a href="https://www.regione.piemonte.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">Regione Piemonte – Tessera di libera circolazione</a>',
+        '<strong>Emilia-Romagna</strong> – «Mi Muovo Insieme» è un abbonamento annuale a tariffa agevolata. La domanda si presenta all\'azienda di trasporto locale.',
+      ] : [
+        '<strong>Io viaggio ovunque in Lombardia Agevolata (IVOLA – "I travel anywhere in Lombardy, reduced fare")</strong> is the annual regional pass that replaced the Regional Transport Card. It is valid on buses, trams and the metro in Milan and on public transport across Lombardy, including regional and suburban trains in second class. <a href="https://www.regione.lombardia.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">Calls and Services</a>',
+        'For <strong>minors with a recognised disability who live in Lombardy</strong>, the pass costs <strong>€10 per year</strong>. When they travel with the card, one companion travels for free. <a href="https://www.regione.lombardia.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">Regione Lombardia</a>',
+        '<strong>How to apply.</strong> A parent can submit the first request on the Regione Lombardia portal. Keep at hand the disability certificate and the identity documents of the minor and of the parent submitting the application. <a href="https://www.regione.lombardia.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">regione.lombardia.it</a>',
+        '<strong>In other regions – how to find out.</strong> Search for "agevolazioni trasporto pubblico disabilità" (reduced-fare public transport for disability) on the website of your Region of residence or of the local transport company. Before applying, check which certificate is needed, whether an ISEE is required, where to submit the request and on which services the concession applies. For minors, also check whether the person accompanying them can travel for free.',
+        '<strong>Piedmont</strong> – The BIP free-circulation card provides free travel also for the person accompanying a minor with a recognised disability. <a href="https://www.regione.piemonte.it" target="_blank" rel="noopener" class="underline" style="color:#1078C0">Regione Piemonte – Free-circulation card</a>',
+        '<strong>Emilia-Romagna</strong> – "Mi Muovo Insieme" is an annual reduced-fare pass. The application is submitted to the local transport company.',
+      ],
+      note: t.lang==='it'?'💡 Per supporto nella pratica scrivi a info@sindromerenu.it.':'💡 For support with the procedure write to info@sindromerenu.it.',
+    },
+    {
+      icon: 'fa-house-medical', ic: 'ic-green', id: 'adi',
+      title: t.lang==='it'?'Assistenza Domiciliare Integrata (ADI) – Come richiederla':'Integrated Home Care (ADI) – How to request it',
+      steps: t.lang==='it' ? [
+        'L\'<strong>Assistenza Domiciliare Integrata (ADI)</strong> è un servizio del Servizio sanitario nazionale previsto in tutta Italia. Permette di ricevere a casa cure mediche, infermieristiche o riabilitative, in base ai bisogni della persona.',
+        'Se tuo figlio ha bisogno di cure a domicilio, parlane con il <strong>pediatra di libera scelta o con il medico di base</strong>, che può valutare se proporre l\'attivazione del servizio.',
+        'Per sapere dove presentare la richiesta e quali documenti servono, contatta il <strong>Distretto sanitario di competenza</strong> e chiedi dell\'<strong>ufficio Cure domiciliari (ADI)</strong> o del <strong>Punto Unico di Accesso (PUA)</strong>, dove presente.',
+        'Il servizio territoriale valuta i bisogni di tuo figlio e, se l\'ADI viene attivata, definisce un <strong>piano di assistenza personalizzato</strong>.',
+      ] : [
+        '<strong>Integrated Home Care (ADI – Assistenza Domiciliare Integrata)</strong> is a National Health Service provided throughout Italy. It allows people to receive medical, nursing or rehabilitation care at home, according to their needs.',
+        'If your child needs care at home, talk to the <strong>family paediatrician or general practitioner</strong>, who can assess whether to propose activating the service.',
+        'To find out where to submit the request and which documents are needed, contact the <strong>local Health District</strong> and ask for the <strong>Home Care (ADI) office</strong> or the <strong>Single Access Point (PUA – Punto Unico di Accesso)</strong>, where available.',
+        'The local service assesses your child\'s needs and, if ADI is activated, defines a <strong>personalised care plan</strong>.',
+      ],
+      note: t.lang==='it'?'💡 Per supporto nelle pratiche burocratiche scrivi a info@sindromerenu.it.':'💡 For support with the procedure write to info@sindromerenu.it.',
     },
     {
       icon: 'fa-graduation-cap', ic: 'ic-green', id: 'scuola',
@@ -8819,7 +8895,7 @@ function glossaryPage(t: Record<string, string>): string {
     },
     {
       term: isIt ? 'Prevalenza' : isEn ? 'Prevalence' : isFr ? 'Prévalence' : isEs ? 'Prevalencia' : 'Prävalenz',
-      def: isIt ? 'Proporzione di individui in una popolazione che presentano una determinata condizione in un dato momento. La Sindrome ReNU ha una prevalenza stimata di circa 1 su 35.000 nati vivi, che la classifica come malattia ultra-rara (soglia europea: meno di 5 casi su 10.000). In Italia si stima siano presenti circa 18 casi diagnosticati, ma il numero reale è probabilmente molto superiore per via del deficit diagnostico.' : isEn ? 'Proportion of individuals in a population with a given condition at a given time. ReNU Syndrome has an estimated prevalence of approximately 1 in 35,000 live births, classifying it as ultra-rare (EU threshold: fewer than 5 per 10,000). In Italy, approximately 18 diagnosed cases are known, but the real number is likely much higher due to diagnostic deficit.' : isFr ? 'Proportion d\'individus présentant une condition donnée à un moment donné. Le Syndrome ReNU a une prévalence estimée d\'environ 1 sur 35 000 naissances vivantes.' : isEs ? 'Proporción de individuos con una condición dada en un momento dado. El Síndrome ReNU tiene una prevalencia estimada de aproximadamente 1 en 35.000 nacidos vivos.' : 'Anteil der Individuen mit einer bestimmten Erkrankung zu einem bestimmten Zeitpunkt. Das ReNU-Syndrom hat eine geschätzte Prävalenz von ca. 1 von 35.000 Lebendgeburten.',
+      def: isIt ? 'Proporzione di individui in una popolazione che presentano una determinata condizione in un dato momento. La Sindrome ReNU ha una prevalenza stimata di circa 1 su 35.000 nati vivi, che la classifica come malattia ultra-rara (soglia europea: meno di 5 casi su 10.000). In Italia si stima siano presenti circa 17 casi diagnosticati, ma il numero reale è probabilmente molto superiore per via del deficit diagnostico.' : isEn ? 'Proportion of individuals in a population with a given condition at a given time. ReNU Syndrome has an estimated prevalence of approximately 1 in 35,000 live births, classifying it as ultra-rare (EU threshold: fewer than 5 per 10,000). In Italy, approximately 17 diagnosed cases are known, but the real number is likely much higher due to diagnostic deficit.' : isFr ? 'Proportion d\'individus présentant une condition donnée à un moment donné. Le Syndrome ReNU a une prévalence estimée d\'environ 1 sur 35 000 naissances vivantes.' : isEs ? 'Proporción de individuos con una condición dada en un momento dado. El Síndrome ReNU tiene una prevalencia estimada de aproximadamente 1 en 35.000 nacidos vivos.' : 'Anteil der Individuen mit einer bestimmten Erkrankung zu einem bestimmten Zeitpunkt. Das ReNU-Syndrom hat eine geschätzte Prävalenz von ca. 1 von 35.000 Lebendgeburten.',
       source: 'Hollingsworth et al., Nature 2024'
     },
     {
