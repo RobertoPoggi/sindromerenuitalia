@@ -4193,10 +4193,10 @@ function diagnosisPage(t: Record<string, string>): string {
         <!-- Box statistico + contatto -->
         <div class="mt-6 rounded-2xl p-5 flex flex-col sm:flex-row gap-6 items-center" style="background:linear-gradient(135deg,#082050,#1078C0)">
           <div class="text-center text-white flex-shrink-0">
-            <!-- 17 casi in Italia (19 famiglie in totale: 17 in Italia + 2 ragazzi all'estero) -->
-            <div class="text-5xl font-extrabold">~17</div>
-            <div class="text-sm mt-1 opacity-80">${isIt ? 'casi identificati in Italia' : 'identified cases in Italy'}</div>
-            <div class="text-xs mt-1 opacity-60">${isIt ? 'quasi tutti nel Nord Italia · molti ancora senza diagnosi' : 'mostly in Northern Italy · many still undiagnosed'}</div>
+            <!-- 19 famiglie in totale: 17 casi in Italia + 2 ragazzi italiani all'estero (mappa 16-12-2026) -->
+            <div class="text-5xl font-extrabold">19</div>
+            <div class="text-sm mt-1 opacity-80">${isIt ? 'famiglie in Italia e all\'estero' : 'families in Italy and abroad'}</div>
+            <div class="text-xs mt-1 opacity-60">${isIt ? '17 casi in Italia + 2 ragazzi all\'estero · molti ancora senza diagnosi' : '17 cases in Italy + 2 young people abroad · many still undiagnosed'}</div>
           </div>
           <div class="text-white text-sm leading-relaxed border-l border-white border-opacity-30 pl-6">
             <p class="mb-2">${isIt ? 'Se hai difficoltà, scrivici a:' : 'If you need help, write to us at:'} <a href="mailto:info@sindromerenu.it" class="font-bold underline hover:opacity-80">info@sindromerenu.it</a></p>
