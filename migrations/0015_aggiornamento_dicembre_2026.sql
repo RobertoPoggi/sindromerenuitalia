@@ -194,3 +194,8 @@ WHERE NOT EXISTS (SELECT 1 FROM pubblicazioni WHERE pmid = '42856368');
 INSERT OR IGNORE INTO config (chiave, valore, descrizione)
 VALUES ('casi_italia', '17', 'Numero di casi/famiglie ReNU in Italia (aggiornabile da admin)');
 UPDATE config SET valore = '17', updated_at = CURRENT_TIMESTAMP WHERE chiave = 'casi_italia';
+
+-- ─── 6. TESTI_UI: override casi_italia (ha precedenza su config nel rendering) ─
+-- Le righe testi_ui (5 lingue) sovrascrivono i valori hardcoded del codice:
+-- senza questo UPDATE la home avrebbe continuato a mostrare 18 casi.
+UPDATE testi_ui SET valore = '17', updated_at = CURRENT_TIMESTAMP WHERE chiave = 'casi_italia';
