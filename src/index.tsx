@@ -134,7 +134,7 @@ const translations: Record<string, Record<string, string>> = {
     intl_network: 'Rete Internazionale',
     section_explore: 'Approfondimenti',
     stat_cases_world: 'casi accertati nel mondo',
-    stat_cases_italy: 'casi in Italia',
+    stat_cases_italy: 'famiglie in Italia e all\'estero',
     stat_dna: 'posizioni nel DNA mutate',
     stat_countries: 'paesi con famiglie mappate',
     stat_year: 'anno della scoperta',
@@ -307,7 +307,7 @@ const translations: Record<string, Record<string, string>> = {
     intl_network: 'International Network',
     section_explore: 'Explore',
     stat_cases_world: 'confirmed cases worldwide',
-    stat_cases_italy: 'cases in Italy',
+    stat_cases_italy: 'families in Italy and abroad',
     stat_dna: 'DNA positions mutated',
     stat_countries: 'countries with mapped families',
     stat_year: 'year of discovery',
@@ -500,7 +500,7 @@ const translations: Record<string, Record<string, string>> = {
     // Chiavi mancanti aggiunte
     section_explore: 'Approfondissements',
     stat_cases_world: 'cas confirmés dans le monde',
-    stat_cases_italy: 'cas en Italie',
+    stat_cases_italy: 'familles en Italie et à l\'étranger',
     stat_dna: 'positions ADN mutées',
     stat_countries: 'pays avec familles',
     stat_year: 'année de la découverte',
@@ -693,7 +693,7 @@ const translations: Record<string, Record<string, string>> = {
     // Chiavi mancanti aggiunte
     section_explore: 'Profundización',
     stat_cases_world: 'casos confirmados en el mundo',
-    stat_cases_italy: 'casos en Italia',
+    stat_cases_italy: 'familias en Italia y en el extranjero',
     stat_dna: 'posiciones ADN mutadas',
     stat_countries: 'países con familias',
     stat_year: 'año del descubrimiento',
@@ -886,7 +886,7 @@ const translations: Record<string, Record<string, string>> = {
     // Chiavi mancanti aggiunte
     section_explore: 'Vertiefungen',
     stat_cases_world: 'bestätigte Fälle weltweit',
-    stat_cases_italy: 'Fälle in Italien',
+    stat_cases_italy: 'Familien in Italien und im Ausland',
     stat_dna: 'DNA-Positionen mutiert',
     stat_countries: 'Länder mit Familien',
     stat_year: 'Jahr der Entdeckung',
@@ -2937,7 +2937,7 @@ function homePage(t: Record<string, string>): string {
   <section class="stat-bar text-white py-6 px-4">
     <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
       <div><div class="text-3xl font-extrabold text-sky-300">~470</div><div class="text-sky-200 text-sm mt-1">${t.stat_cases_world}</div></div>
-      <div><div class="text-3xl font-extrabold text-sky-300" id="stat-cases-italy">${t.casi_italia||'17'}</div><div class="text-sky-200 text-sm mt-1">${t.stat_cases_italy}</div></div>
+      <div><div class="text-3xl font-extrabold text-sky-300" id="stat-cases-italy">${t.casi_italia||'19'}</div><div class="text-sky-200 text-sm mt-1">${t.stat_cases_italy}</div></div>
       <div><div class="text-3xl font-extrabold text-sky-300">13</div><div class="text-sky-200 text-sm mt-1">${t.stat_dna}</div></div>
       <div><div class="text-3xl font-extrabold text-sky-300">38+</div><div class="text-sky-200 text-sm mt-1">${t.stat_countries}</div></div>
       <div><div class="text-3xl font-extrabold text-sky-300">2024</div><div class="text-sky-200 text-sm mt-1">${t.stat_year}</div></div>
@@ -4193,7 +4193,8 @@ function diagnosisPage(t: Record<string, string>): string {
         <!-- Box statistico + contatto -->
         <div class="mt-6 rounded-2xl p-5 flex flex-col sm:flex-row gap-6 items-center" style="background:linear-gradient(135deg,#082050,#1078C0)">
           <div class="text-center text-white flex-shrink-0">
-            <div class="text-5xl font-extrabold">~${t.casi_italia||'17'}</div>
+            <!-- 17 casi in Italia (19 famiglie in totale: 17 in Italia + 2 ragazzi all'estero) -->
+            <div class="text-5xl font-extrabold">~17</div>
             <div class="text-sm mt-1 opacity-80">${isIt ? 'casi identificati in Italia' : 'identified cases in Italy'}</div>
             <div class="text-xs mt-1 opacity-60">${isIt ? 'quasi tutti nel Nord Italia · molti ancora senza diagnosi' : 'mostly in Northern Italy · many still undiagnosed'}</div>
           </div>
@@ -4458,7 +4459,7 @@ function communityPage(t: Record<string, string>): string {
           </div>
           <div class="flex-1">
             <p class="text-gray-600 text-sm leading-relaxed mb-4">
-              ${t.lang==='it'?`In Italia sono stati accertati <strong>${t.casi_italia||'17'} casi</strong> di Sindrome ReNU (RNU4-2), a cui si aggiungono 2 ragazzi italiani all'estero (19 in totale). Le famiglie sono distribuite in diverse regioni italiane: Lombardia 8, Piemonte 3, Lazio 2, Veneto 1, Liguria 1, Emilia-Romagna 1, Sicilia 1. La mappa è in continuo aggiornamento grazie al lavoro di rete dell'Associazione.`:`In Italy, <strong>${t.casi_italia||'17'} cases</strong> of ReNU Syndrome (RNU4-2) have been confirmed, plus 2 Italian young people living abroad (19 in total). Families are distributed across several Italian regions: Lombardy 8, Piedmont 3, Lazio 2, Veneto 1, Liguria 1, Emilia-Romagna 1, Sicily 1.`}
+              ${t.lang==='it'?`In Italia sono stati accertati <strong>17 casi</strong> di Sindrome ReNU (RNU4-2), a cui si aggiungono 2 ragazzi italiani all'estero: <strong>19 famiglie in totale</strong>. Le famiglie sono distribuite in diverse regioni italiane: Lombardia 8, Piemonte 3, Lazio 2, Veneto 1, Liguria 1, Emilia-Romagna 1, Sicilia 1. La mappa è in continuo aggiornamento grazie al lavoro di rete dell'Associazione.`:`In Italy, <strong>17 cases</strong> of ReNU Syndrome (RNU4-2) have been confirmed, plus 2 Italian young people living abroad: <strong>19 families in total</strong>. Families are distributed across several Italian regions: Lombardy 8, Piedmont 3, Lazio 2, Veneto 1, Liguria 1, Emilia-Romagna 1, Sicily 1.`}
             </p>
             <p class="text-gray-600 text-sm leading-relaxed mb-4">
               ${t.lang==='it'?'Se hai un familiare con Sindrome ReNU e non sei ancora in contatto con la nostra rete, <strong>scrivici</strong>: ti aiutiamo a entrare nella comunità italiana e a conoscere le famiglie vicino a te.':'If you have a family member with ReNU Syndrome and are not yet in contact with our network, <strong>write to us</strong>: we will help you join the Italian community.'}
